@@ -1,0 +1,36 @@
+// samples/api_samples.http (VS Code REST Client compatible)
+
+### Root (redirects to swagger)
+GET http://localhost:5080/
+
+### Listar clientes
+GET http://localhost:5080/clientes
+
+### Criar cliente
+POST http://localhost:5080/clientes
+Content-Type: application/json
+
+{
+  "nome": "Diego Ramos",
+  "email": "diego.ramos@example.com",
+  "telefone": "(11)90000-9999"
+}
+
+### Criar conta para cliente 1
+POST http://localhost:5080/contas
+Content-Type: application/json
+
+{
+  "numeroConta": "0100-7",
+  "saldo": 300.50,
+  "clienteId": 1
+}
+
+### Atualizar saldo da conta 1
+PUT http://localhost:5080/contas/1/saldo?novoSaldo=999.99
+
+### Listar contas do cliente 1
+GET http://localhost:5080/clientes/1/contas
+
+### Excluir conta 1
+DELETE http://localhost:5080/contas/1
